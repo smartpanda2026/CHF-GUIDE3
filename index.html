@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>HF Protocol • Systolic & Diastolic Dysfunction | US/EU Guidelines</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #f0f4f9;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+      color: #1e293b;
+    }
+    .protocol-card {
+      max-width: 1100px;
+      width: 100%;
+      background: white;
+      border-radius: 2.5rem;
+      box-shadow: 0 20px 40px rgba(0, 20, 40, 0.12), 0 8px 18px rgba(0, 0, 0, 0.05);
+      padding: 2.2rem 2rem;
+      transition: all 0.2s;
+      border: 1px solid #e9eef3;
+    }
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #0f2b4b;
+      margin-bottom: 0.3rem;
+      letter-spacing: -0.3px;
+      flex-wrap: wrap;
+    }
+    h1 span {
+      background: #e6edf8;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #1e4a7a;
+      letter-spacing: 0.2px;
+    }
+    .subtitle {
+      font-size: 0.95rem;
+      color: #4b5563;
+      margin-bottom: 1.8rem;
+      border-left: 4px solid #2563eb;
+      padding-left: 1rem;
+      background: #f8fafd;
+      border-radius: 0 8px 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .export-btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-left: 1rem;
+    }
+    .export-btn:hover {
+      background: #1d4ed8;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.8fr;
+      gap: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 800px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .subtitle {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .export-btn {
+        margin-left: 0;
+        margin-top: 0.5rem;
+      }
+    }
+    .input-panel {
+      background: #f9fbfd;
+      border-radius: 1.8rem;
+      padding: 1.6rem 1.5rem;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .output-panel {
+      background: #ffffff;
+      border-radius: 1.8rem;
+      padding: 1.5rem 1.5rem;
+      border: 1px solid #dfe7ef;
+      box-shadow: inset 0 1px 4px rgba(0,0,0,0.02);
+      overflow-y: auto;
+      max-height: 750px;
+    }
+    label {
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: block;
+      margin: 0.7rem 0 0.2rem;
+      color: #1e3b5a;
+      letter-spacing: -0.2px;
+    }
+    select, input {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border-radius: 18px;
+      border: 1px solid #cfdde9;
+      background: white;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #0b2b44;
+      outline: none;
+      transition: 0.2s;
+      background: #ffffff;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    select {
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%233b5e8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>');
+      background-repeat: no-repeat;
+      background-position: right 1.2rem center;
+      background-size: 1.2rem;
+    }
+    input:focus, select:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+    }
+    .btn {
+      background: linear-gradient(135deg, #1e3b5c, #0f2940);
+      border: 1px solid #2c4b6e;
+      color: white;
+      font-weight: 700;
+      padding: 0.9rem 1.8rem;
+      border-radius: 40px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 1.2rem;
+      width: 100%;
+      transition: 0.2s;
+      letter-spacing: 0.3px;
+    }
+    .btn:hover {
+      background: #102b44;
+      box-shadow: 0 8px 16px rgba(0,32,64,0.18);
+    }
+    .dysfunction-card {
+      background: #f0f6ff;
+      border-radius: 1.2rem;
+      padding: 1.2rem;
+      margin: 1rem 0;
+      border-left: 6px solid #1e4b8c;
+    }
+    .systolic { border-left-color: #b45309; background: #fff7ed; }
+    .diastolic { border-left-color: #0f766e; background: #f0fdf9; }
+    .therapy-block {
+      background: #f5f9ff;
+      border-radius: 1rem;
+      padding: 1rem;
+      margin: 0.8rem 0;
+      border-left: 5px solid #2563eb;
+    }
+    .iron-therapy { border-left-color: #9333ea; }
+    .drug-name {
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .class-tag {
+      background: #dbeafe;
+      padding: 0.2rem 0.8rem;
+      border-radius: 16px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+    .dosing {
+      background: white;
+      margin-top: 0.6rem;
+      border-radius: 12px;
+      padding: 0.7rem;
+      font-size: 0.85rem;
+      border: 1px solid #e2e8f0;
+    }
+    .badge {
+      background: #eef2ff;
+      color: #1e40af;
+      border-radius: 20px;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-left: 0.3rem;
+    }
+    .warning-note {
+      font-size: 0.8rem;
+      color: #b45309;
+      background: #fff7ed;
+      padding: 0.5rem 1rem;
+      border-radius: 14px;
+      margin-top: 0.7rem;
+    }
+    .warning-note-critical {
+      font-size: 0.85rem;
+      color: #991b1b;
+      background: #fef2f2;
+      padding: 0.8rem 1rem;
+      border-radius: 14px;
+      margin-top: 0.7rem;
+      border: 1px solid #fecaca;
+    }
+    .diuretic-resistance-block {
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: 1rem;
+      padding: 1rem;
+      margin: 1rem 0;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.15);
+    }
+    .diuretic-resistance-block .header {
+      font-weight: 700;
+      color: #92400e;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+    .param-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem 1rem;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+    hr {
+      margin: 1rem 0;
+      border: 0.5px solid #dce5f0;
+    }
+    h3 {
+      font-weight: 650;
+      color: #0f2b4b;
+    }
+    .section-divider {
+      margin: 1.2rem 0 0.8rem;
+      font-weight: 700;
+      color: #1e3b5a;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.3rem;
+    }
+    .highlight-box {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 2px solid #f59e0b;
+      border-radius: 1rem;
+      padding: 1rem;
+      margin: 1rem 0;
+    }
+    .step-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0;
+    }
+    .step-list li {
+      padding: 0.3rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+    .step-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: #92400e;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+<div class="protocol-card">
+  <h1>
+    ⚡ Heart Failure Protocol
+    <span>Systolic & Diastolic Dysfunction</span>
+  </h1>
+  <div class="subtitle">
+    <span>📊 ACC/AHA 2022 · ESC 2021/2023 · Echo parameters · Phenotype-guided GDMT</span>
+    <button class="export-btn" id="printBtn" title="Print/Export Protocol">🖨️ Print Protocol</button>
+  </div>
+
+  <div class="main-grid">
+    <!-- INPUT COLUMN -->
+    <div class="input-panel">
+      <label>📋 LVEF (%)</label>
+      <input type="number" id="lvefInput" placeholder="e.g. 35" step="0.5" min="10" max="85" value="35">
+
+      <label>🧬 Primary Dysfunction</label>
+      <select id="dysfunctionType">
+        <option value="systolic">Systolic Dysfunction (↓ contractility)</option>
+        <option value="diastolic">Diastolic Dysfunction (impaired relaxation)</option>
+        <option value="mixed">Mixed systolic + diastolic</option>
+        <option value="unknown">Unknown / classify by LVEF</option>
+      </select>
+
+      <label>📐 Echo parameters (if available)</label>
+      <div style="display:flex; gap:0.8rem; flex-wrap:wrap;">
+        <select id="echoPattern" style="flex:1;">
+          <option value="">Select diastolic pattern...</option>
+          <option value="normal">Normal filling</option>
+          <option value="grade1">Grade I (impaired relaxation)</option>
+          <option value="grade2">Grade II (pseudonormal)</option>
+          <option value="grade3">Grade III (restrictive)</option>
+        </select>
+        <input type="number" id="eEprimeInput" placeholder="E/e' ratio" step="0.1" min="1" style="flex:1;" value="12">
+      </div>
+
+      <label>🩺 Clinical status</label>
+      <select id="clinicalStatus">
+        <option value="chronic">Chronic stable HF</option>
+        <option value="acute">Acute decompensation</option>
+        <option value="newly_diagnosed">Newly diagnosed</option>
+      </select>
+
+      <label>🚶 NYHA Functional Class</label>
+      <select id="nyhaClass">
+        <option value="I">Class I (no limitation)</option>
+        <option value="II" selected>Class II (mild symptoms)</option>
+        <option value="III">Class III (moderate)</option>
+        <option value="IV">Class IV (symptoms at rest)</option>
+      </select>
+
+      <label>💓 Heart Rate (bpm)</label>
+      <input type="number" id="hrInput" placeholder="e.g. 72" step="1" min="40" max="150" value="72">
+
+      <label>🧂 eGFR (mL/min/1.73m²)</label>
+      <input type="number" id="egfrInput" placeholder="e.g. 60" step="1" min="10" value="60">
+
+      <label>⚖️ Serum K⁺ (mmol/L)</label>
+      <input type="number" id="kInput" placeholder="e.g. 4.3" step="0.1" min="2.5" max="7.0" value="4.3">
+
+      <label>💧 Systolic BP (mmHg)</label>
+      <input type="number" id="sbpInput" placeholder="e.g. 110" step="1" min="70" value="110">
+
+      <label>📌 Comorbidity / Phenotype</label>
+      <select id="comorbidity">
+        <option value="none">None specific</option>
+        <option value="dm_ckd">T2DM + CKD</option>
+        <option value="ckd_only">CKD (no diabetes)</option>
+        <option value="obesity_hfpef">Obesity & HFpEF</option>
+        <option value="iron_deficiency">Iron deficiency (Ferritin <100 or TSAT <20%)</option>
+        <option value="atrial_fib">Atrial fibrillation</option>
+        <option value="worsening_hf">Recent HF hospitalization / worsening HF</option>
+      </select>
+
+      <label style="color:#b45309;">⚠️ Diuretic Resistance / Volume Overload</label>
+      <select id="diureticResistance">
+        <option value="none">No significant diuretic resistance</option>
+        <option value="mild">Mild — escalating diuretic doses needed</option>
+        <option value="moderate">Moderate — poor response to high-dose loop diuretic</option>
+        <option value="severe">Severe — refractory volume overload</option>
+      </select>
+
+      <button class="btn" id="generateBtn">🔍 Generate Full Protocol</button>
+    </div>
+
+    <!-- OUTPUT COLUMN -->
+    <div class="output-panel" id="outputPanel">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>📌 Phenotype & Therapy</h3>
+        <span id="efClassDisplay" style="font-weight:700; background:#e6f0ff; padding:0.3rem 1rem; border-radius:30px;">—</span>
+      </div>
+      <div id="dysfunctionDetail"></div>
+      <div id="therapyContainer"><p style="color:#4b5563; margin-top:1rem;">Enter data and generate protocol.</p></div>
+    </div>
+  </div>
+  <div style="font-size:0.75rem; color:#6b7280; text-align:center; border-top:1px solid #e2e8f0; padding-top:1rem;">
+    ⚕️ Educational decision-support. Always integrate clinical judgment & contraindications.
+  </div>
+</div>
+
+<script>
+  (function() {
+    const dosingDB = {
+      sacubitrilValsartan: {
+        name: "Sacubitril/Valsartan (ARNI)",
+        class: "ARNI",
+        start: "24/26 mg BID (SBP≥100) or 49/51 mg BID",
+        target: "97/103 mg BID",
+        note: "CRITICAL: MUST have 36-hour ACEi washout before starting. Do NOT co-administer with ACEi or ARB within 36 hours. Monitor BP/K⁺/eGFR."
+      },
+      enalapril: { 
+        name:"Enalapril", 
+        class:"ACEi", 
+        start:"2.5 mg BID", 
+        target:"10-20 mg BID", 
+        note:"Alternative when ARNI not suitable. Monitor K⁺/eGFR." 
+      },
+      carvedilol: { 
+        name:"Carvedilol", 
+        class:"β-blocker", 
+        start:"3.125 mg BID", 
+        target:"25-50 mg BID", 
+        note:"Titrate every 2-4 weeks. Hold if HR<55 or SBP<90. Can worsen fluid retention — ensure euvolemia first." 
+      },
+      bisoprolol: { 
+        name:"Bisoprolol", 
+        class:"β-blocker", 
+        start:"1.25 mg daily", 
+        target:"10 mg daily", 
+        note:"Once-daily β1-selective. May improve adherence. Titrate over weeks-months." 
+      },
+      metoprololSuccinate: { 
+        name:"Metoprolol Succinate", 
+        class:"β-blocker", 
+        start:"12.5-25 mg daily", 
+        target:"200 mg daily", 
+        note:"MERIT-HF evidence. Once-daily extended-release. Heart rate control target: HR 60-70 bpm." 
+      },
+      spironolactone: { 
+        name:"Spironolactone (MRA)", 
+        class:"MRA", 
+        start:"12.5-25 mg daily", 
+        target:"25-50 mg daily", 
+        note:"Requires eGFR≥30 and K⁺≤5.0. Recheck K⁺/eGFR at 3 and 7 days after initiation/dose change." 
+      },
+      eplerenone: {
+        name:"Eplerenone (MRA)",
+        class:"MRA",
+        start:"25 mg daily",
+        target:"50 mg daily",
+        note:"Alternative to spironolactone (less gynecomastia). Same renal/K⁺ requirements."
+      },
+      dapagliflozin: { 
+        name:"Dapagliflozin", 
+        class:"SGLT2i", 
+        start:"10 mg daily", 
+        target:"10 mg daily", 
+        note:"eGFR≥25 for HFrEF/mrEF/pEF. No dose titration needed. Genital hygiene counseling." 
+      },
+      empagliflozin: { 
+        name:"Empagliflozin", 
+        class:"SGLT2i", 
+        start:"10 mg daily", 
+        target:"10 mg daily", 
+        note:"eGFR≥20 for HFrEF. EMPEROR trials evidence. Counsel on 'sick day rules.'" 
+      },
+      finerenone: { 
+        name:"Finerenone", 
+        class:"nsMRA", 
+        start:"10-20 mg daily (based on eGFR)", 
+        target:"20 mg daily", 
+        note:"For T2DM + CKD with albuminuria. eGFR≥25, K⁺≤4.8. Monitor K⁺ at 1 month." 
+      },
+      semaglutide: { 
+        name:"Semaglutide 2.4mg", 
+        class:"GLP-1 RA", 
+        start:"0.25 mg SC weekly (dose escalation over 16 wks)", 
+        target:"2.4 mg SC weekly", 
+        note:"STEP-HFpEF evidence: HFpEF + obesity (BMI≥30). Improves symptoms & functional capacity." 
+      },
+      ivabradine: { 
+        name:"Ivabradine", 
+        class:"If-channel blocker", 
+        start:"5 mg BID", 
+        target:"7.5 mg BID", 
+        note:"For HFrEF with LVEF≤35%, sinus rhythm, HR≥70 bpm on maximally tolerated β-blocker (or β-blocker contraindicated). SHIFT trial." 
+      },
+      vericiguat: { 
+        name:"Vericiguat", 
+        class:"sGC stimulator", 
+        start:"2.5 mg daily", 
+        target:"10 mg daily (if SBP≥100 and tolerated)", 
+        note:"For high-risk HFrEF with recent HF hospitalization or IV diuretic use. Contraindicated with PDE5i (sildenafil/tadalafil). VICTORIA trial." 
+      },
+      furosemide: {
+        name:"Furosemide (Loop Diuretic)",
+        class:"Diuretic",
+        start:"20-40 mg daily (or 2-2.5× home PO dose if acute)",
+        target:"Lowest effective dose to maintain euvolemia",
+        note:"For congestion/symptom control. No mortality benefit. Monitor weight, renal function, electrolytes."
+      },
+      torsemide: {
+        name:"Torsemide",
+        class:"Diuretic",
+        start:"10-20 mg daily",
+        target:"Lowest effective dose",
+        note:"Better bioavailability than furosemide. May have anti-fibrotic properties. TRANSFORM-HF showed no outcome difference."
+      },
+      metolazone: {
+        name:"Metolazone (Thiazide-type)",
+        class:"Diuretic (sequential)",
+        start:"2.5-5 mg PO 30 min before loop diuretic",
+        target:"5-10 mg (intermittent dosing 2-3×/week)",
+        note:"For diuretic resistance — sequential nephron blockade. High risk of hypokalemia, hypomagnesemia, AKI. Close monitoring required."
+      },
+      acetazolamide: {
+        name:"Acetazolamide (Carbonic Anhydrase Inhibitor)",
+        class:"Diuretic (adjunct)",
+        start:"250-500 mg IV daily",
+        target:"500 mg IV daily (for 3 days)",
+        note:"ADVOR trial: Added to loop diuretic in acute HF with volume overload. May enhance decongestion."
+      }
+    };
+
+    function getLVEFcategory(ef) {
+      if (ef <= 40) return "HFrEF";
+      if (ef >= 41 && ef <= 49) return "HFmrEF";
+      return "HFpEF";
+    }
+
+    function describeDysfunction(lvef, dysfunctionType, echoPattern, eEprime) {
+      let systolicInfo = "";
+      let diastolicInfo = "";
+      const efCat = getLVEFcategory(lvef);
+
+      // Systolic dysfunction analysis
+      if (lvef <= 40 || dysfunctionType === "systolic" || dysfunctionType === "mixed") {
+        systolicInfo = `<strong>🔴 Systolic Dysfunction present</strong> — Reduced contractility (LVEF ≤40% or regional wall motion abnormalities).`;
+        if (lvef <= 40) systolicInfo += ` LVEF ${lvef}% indicates <span style="color:#b45309;">HFrEF</span>.`;
+        if (lvef <= 35) systolicInfo += ` LVEF ≤35% — consider device therapy (ICD/CRT) evaluation.`;
+      } else if (lvef > 50 && (dysfunctionType === "systolic" || dysfunctionType === "mixed")) {
+        systolicInfo = `<strong>🟠 Possible systolic impairment despite preserved EF</strong> (e.g., GLS/strain abnormalities). Consider strain imaging if clinical suspicion persists.`;
+      } else {
+        systolicInfo = `<strong>🟢 Systolic function relatively preserved</strong> (LVEF >50%).`;
+      }
+
+      // Diastolic dysfunction analysis
+      if (dysfunctionType === "diastolic" || dysfunctionType === "mixed" || efCat === "HFpEF" || (efCat === "HFmrEF" && echoPattern)) {
+        diastolicInfo = `<strong>🟡 Diastolic Dysfunction evaluation:</strong> `;
+        if (echoPattern && echoPattern !== "normal") {
+          const gradeMap = {
+            grade1: "Grade I (impaired relaxation) – mild, often in aging/HTN.",
+            grade2: "Grade II (pseudonormal) – moderate, ↑ LA pressure. Reverses with Valsalva.",
+            grade3: "Grade III (restrictive) – severe, poor prognosis. Fixed restrictive pattern."
+          };
+          diastolicInfo += gradeMap[echoPattern] || "";
+        }
+        if (eEprime && eEprime >= 14) {
+          diastolicInfo += ` Elevated E/e' ratio (${eEprime}) suggests <strong>increased LV filling pressure (PCWP >15 mmHg)</strong>.`;
+        } else if (eEprime && eEprime >= 10 && eEprime < 14) {
+          diastolicInfo += ` Borderline E/e' (${eEprime}) — consider other markers (LA volume, TR velocity).`;
+        } else if (eEprime && eEprime < 8) {
+          diastolicInfo += ` E/e' ${eEprime} — normal filling pressure likely.`;
+        }
+        if (efCat === "HFpEF") {
+          diastolicInfo += ` HFpEF diagnosis typically requires objective evidence of diastolic dysfunction + elevated NPs or diastolic stress test.`;
+        }
+      } else {
+        diastolicInfo = `<strong>🟢 No significant diastolic dysfunction identified</strong> based on selected parameters.`;
+      }
+
+      return { systolicInfo, diastolicInfo };
+    }
+
+    function buildDysfunctionHTML(systolic, diastolic) {
+      return `
+        <div class="dysfunction-card systolic">
+          <div style="font-weight:700; margin-bottom:0.3rem;">🧠 Systolic Function</div>
+          <div>${systolic}</div>
+        </div>
+        <div class="dysfunction-card diastolic">
+          <div style="font-weight:700; margin-bottom:0.3rem;">🌊 Diastolic Function</div>
+          <div>${diastolic}</div>
+        </div>
+      `;
+    }
+
+    function addSectionDivider(container, title) {
+      const divider = document.createElement('div');
+      divider.className = 'section-divider';
+      divider.textContent = title;
+      container.appendChild(divider);
+    }
+
+    function addDiureticResistanceProtocol(container, severity) {
+      if (severity === 'none') return;
+      
+      const block = document.createElement('div');
+      block.className = 'diuretic-resistance-block';
+      
+      let content = '';
+      
+      if (severity === 'mild') {
+        content = `
+          <div class="header">⚠️ MILD DIURETIC RESISTANCE — Escalating Doses Required</div>
+          <ul class="step-list">
+            <li><strong>Increase loop diuretic dose:</strong> Double the current effective dose (e.g., furosemide 80 mg → 160 mg PO BID)</li>
+            <li><strong>Switch to torsemide:</strong> Better bioavailability (80-100% vs 50% for furosemide). Convert at ~1:2-4 ratio (furosemide 40 mg ≈ torsemide 10-20 mg)</li>
+            <li><strong>BID dosing:</strong> Split loop diuretic to twice daily to overcome short half-life</li>
+            <li><strong>Optimize timing:</strong> Take second dose mid-afternoon to avoid nocturia</li>
+            <li><strong>Sodium restriction:</strong> <2g/day; fluid restriction 1.5-2L/day</li>
+            <li><strong>Monitor:</strong> Daily weights, standing/sitting BP, renal function, K⁺, Mg²⁺</li>
+          </ul>`;
+      } else if (severity === 'moderate') {
+        content = `
+          <div class="header">🔶 MODERATE DIURETIC RESISTANCE — Sequential Nephron Blockade</div>
+          <ul class="step-list">
+            <li><strong>ADD Metolazone 2.5-5 mg PO</strong> 30 minutes before loop diuretic (start 2-3×/week)</li>
+            <li><strong>Continue high-dose loop diuretic:</strong> Furosemide IV 80-160 mg bolus or torsemide 20-50 mg PO BID</li>
+            <li><strong>Consider IV furosemide infusion:</strong> 5-40 mg/hour if oral route inadequate</li>
+            <li><strong>Aggressive electrolyte monitoring:</strong> K⁺ and Mg²⁺ depletion risk HIGH — check daily</li>
+            <li><strong>Proactive replacement:</strong> K⁺ target >4.0 mmol/L; Mg²⁺ target >2.0 mg/dL</li>
+            <li><strong>Monitor for:</strong> AKI, metabolic alkalosis, excessive diuresis (>2L negative balance/day)</li>
+            <li><strong>Consider acetazolamide 250-500 mg IV</strong> if metabolic alkalosis present (ADVOR trial)</li>
+          </ul>`;
+      } else if (severity === 'severe') {
+        content = `
+          <div class="header">🔴 SEVERE/REFRACTORY VOLUME OVERLOAD — Aggressive Protocol</div>
+          <ul class="step-list">
+            <li><strong>IV Furosemide infusion:</strong> 10-40 mg/hour continuous (or BID bolus 2-2.5× home dose)</li>
+            <li><strong>PLUS Metolazone 5-10 mg PO</strong> 30 min before loop diuretic (daily for 2-3 days)</li>
+            <li><strong>PLUS Acetazolamide 500 mg IV daily</strong> (ADVOR trial: improves decongestion in acute HF)</li>
+            <li><strong>Consider hypertonic saline + high-dose furosemide</strong> (if hyponatremic: 150 mL 3% NaCl + furosemide 250-500 mg IV BID)</li>
+            <li><strong>Strict I/O monitoring:</strong> Foley catheter, target urine output >2-3 L/day</li>
+            <li><strong>Daily labs:</strong> BMP, Mg²⁺, Phos — replete aggressively</li>
+            <li><strong>Ultrafiltration:</strong> Consider if persistent volume overload despite maximal diuretic therapy</li>
+            <li><strong>Hemodynamic monitoring:</strong> Consider PA catheter if mixed shock/cardiogenic component</li>
+            <li><strong>Nephrology consult:</strong> For refractory cases or rapid AKI development</li>
+          </ul>`;
+      }
+      
+      block.innerHTML = content;
+      container.appendChild(block);
+      
+      // Add monitoring box
+      const monitorBox = document.createElement('div');
+      monitorBox.className = 'warning-note';
+      monitorBox.innerHTML = `
+        <strong>📊 DIURETIC RESISTANCE MONITORING CHECKLIST:</strong><br>
+        • Daily weights (same scale, same time, same clothing) — goal: 0.5-1.5 kg loss/day<br>
+        • Strict I/O recording (target net negative 1-2 L/day)<br>
+        • BMP daily until stable; Mg²⁺/Phos every other day<br>
+        • Orthostatic BP checks before each dose escalation<br>
+        • Renal function: Accept up to 30% rise in Cr if adequate decongestion achieved<br>
+        • Reassess diuretic regimen every 48-72 hours — de-escalate when euvolemic`;
+      container.appendChild(monitorBox);
+    }
+
+    function generateProtocol() {
+      const lvef = parseFloat(document.getElementById('lvefInput').value);
+      const dysfunctionType = document.getElementById('dysfunctionType').value;
+      const echoPattern = document.getElementById('echoPattern').value;
+      const eEprime = parseFloat(document.getElementById('eEprimeInput').value) || null;
+      const status = document.getElementById('clinicalStatus').value;
+      const nyha = document.getElementById('nyhaClass').value;
+      const hr = parseFloat(document.getElementById('hrInput').value) || 72;
+      const egfr = parseFloat(document.getElementById('egfrInput').value);
+      const potassium = parseFloat(document.getElementById('kInput').value);
+      const sbp = parseFloat(document.getElementById('sbpInput').value);
+      const comorbidity = document.getElementById('comorbidity').value;
+      const diureticResistance = document.getElementById('diureticResistance').value;
+
+      if (isNaN(lvef) || lvef < 10 || lvef > 85) return alert("Valid LVEF 10-85% required.");
+      
+      const category = getLVEFcategory(lvef);
+      document.getElementById('efClassDisplay').innerText = `${category} (LVEF ${lvef}%) | NYHA ${nyha}`;
+
+      const { systolicInfo, diastolicInfo } = describeDysfunction(lvef, dysfunctionType, echoPattern, eEprime);
+      document.getElementById('dysfunctionDetail').innerHTML = buildDysfunctionHTML(systolicInfo, diastolicInfo);
+
+      const container = document.getElementById('therapyContainer');
+      container.innerHTML = '';
+      
+      // ==================== DIURETIC RESISTANCE PROTOCOL — ALWAYS SHOWN IF SELECTED ====================
+      if (diureticResistance !== 'none') {
+        addSectionDivider(container, '💧 DIURETIC RESISTANCE MANAGEMENT PROTOCOL');
+        addDiureticResistanceProtocol(container, diureticResistance);
+      }
+      
+      // ==================== HFrEF / Systolic Dysfunction GDMT ====================
+      if (category === "HFrEF" || dysfunctionType === "systolic" || dysfunctionType === "mixed") {
+        addSectionDivider(container, '💊 QUADRUPLE THERAPY (Foundational GDMT)');
+        
+        // 1. ARNI/ACEi/ARB
+        if (sbp >= 100 && egfr >= 30) {
+          addTherapy(container, 'Sacubitril/Valsartan (ARNI) — PREFERRED', dosingDB.sacubitrilValsartan, true);
+        } else {
+          addTherapy(container, 'ACEi (Enalapril) — ARNI deferred', dosingDB.enalapril, true);
+        }
+        
+        // 2. Beta-blocker (choice based on context)
+        let betaBlocker = dosingDB.carvedilol;
+        if (comorbidity === 'atrial_fib' || hr > 80) {
+          betaBlocker = dosingDB.metoprololSuccinate;
+        }
+        addTherapy(container, 'β-Blocker', betaBlocker, true);
+        
+        // 3. MRA
+        if (egfr >= 30 && potassium <= 5.0) {
+          addTherapy(container, 'MRA (Mineralocorticoid Receptor Antagonist)', dosingDB.spironolactone, true);
+        } else if (egfr >= 30 && potassium <= 5.0) {
+          addTherapy(container, 'Eplerenone (if spironolactone intolerance)', dosingDB.eplerenone, false);
+        }
+        
+        // 4. SGLT2i
+        if (egfr >= 20) {
+          addTherapy(container, 'SGLT2i', dosingDB.empagliflozin, true);
+        } else if (egfr >= 25) {
+          addTherapy(container, 'SGLT2i (eGFR 20-25)', dosingDB.dapagliflozin, true);
+        }
+
+        // ===== Additional HFrEF therapies =====
+        addSectionDivider(container, '🔧 ADJUNCTIVE/SPECIALIZED THERAPIES');
+        
+        // Ivabradine
+        if (lvef <= 35 && hr >= 70) {
+          addTherapy(container, 'Ivabradine (HR ≥70 bpm on max β-blocker)', dosingDB.ivabradine, false);
+        }
+        
+        // Vericiguat for worsening HF
+        if (comorbidity === 'worsening_hf' && sbp >= 100) {
+          addTherapy(container, 'Vericiguat (Recent HF hospitalization)', dosingDB.vericiguat, false);
+        }
+        
+        // Finerenone
+        if (comorbidity === 'dm_ckd' && egfr >= 25 && potassium <= 5.0) {
+          addTherapy(container, 'Finerenone (T2DM + CKD)', dosingDB.finerenone, false);
+        }
+        
+        // Iron deficiency
+        if (comorbidity === 'iron_deficiency') {
+          addIronTherapy(container);
+        }
+        
+        // Diuretics for congestion
+        addTherapy(container, 'Loop Diuretic (if congestion)', dosingDB.furosemide, false);
+      }
+      
+      // ==================== HFmrEF / HFpEF / Diastolic Dysfunction ====================
+      if (category === "HFmrEF" || category === "HFpEF" || dysfunctionType === "diastolic") {
+        addSectionDivider(container, '💊 EVIDENCE-BASED THERAPIES');
+        
+        // SGLT2i — cornerstone for both HFmrEF and HFpEF
+        if (egfr >= 25) {
+          addTherapy(container, 'SGLT2i (EMPEROR-Preserved/DELIVER evidence)', dosingDB.dapagliflozin, true);
+        }
+        
+        // Diuretics for symptom control
+        addTherapy(container, 'Loop Diuretic (congestion/symptoms)', dosingDB.furosemide, false);
+        
+        // MRA in selected patients
+        if (egfr >= 30 && potassium < 5.0 && (category === "HFmrEF" || (eEprime && eEprime >= 13))) {
+          addTherapy(container, 'MRA (consider in HFmrEF or HFpEF with ↑filling pressure)', dosingDB.spironolactone, false);
+        }
+        
+        // Semaglutide for HFpEF + obesity
+        if (comorbidity === 'obesity_hfpef' && category === "HFpEF") {
+          addTherapy(container, 'Semaglutide (STEP-HFpEF: obesity + HFpEF)', dosingDB.semaglutide, false);
+        }
+
+        // ===== Special considerations =====
+        if (dysfunctionType === 'diastolic' || category === "HFpEF") {
+          addSectionDivider(container, '🎯 DIASTOLIC HF MANAGEMENT PRIORITIES');
+          container.innerHTML += `
+            <div class="therapy-block" style="border-left-color:#0f766e;">
+              <div style="font-weight:700;">Key Management Strategies</div>
+              <div style="font-size:0.85rem; margin-top:0.3rem;">
+                • <strong>Blood pressure control</strong> (target <130/80 mmHg per guidelines)<br>
+                • <strong>Rate control</strong> for atrial fibrillation (HR <80-90 resting)<br>
+                • <strong>Rhythm control</strong> if AF causing hemodynamic compromise<br>
+                • <strong>Volume management</strong> — diuretics for congestion, avoid excessive preload reduction<br>
+                • <strong>Treat underlying drivers:</strong> obesity, HTN, CAD, sleep apnea, CKD
+              </div>
+            </div>`;
+        }
+
+        // Iron deficiency
+        if (comorbidity === 'iron_deficiency') {
+          addIronTherapy(container);
+        }
+
+        // Finerenone for DM + CKD
+        if (comorbidity === 'dm_ckd' && egfr >= 25 && potassium <= 4.8) {
+          addTherapy(container, 'Finerenone (T2DM + CKD with albuminuria)', dosingDB.finerenone, false);
+        }
+      }
+
+      // ==================== ACUTE DECOMPENSATION PROTOCOL ====================
+      if (status === 'acute') {
+        addSectionDivider(container, '⚡ ACUTE HEART FAILURE MANAGEMENT');
+        container.innerHTML += `
+          <div class="warning-note-critical">
+            <strong>🔴 ACUTE DECOMPENSATED HF PROTOCOL:</strong><br>
+            • <strong>IV Loop Diuretic:</strong> Furosemide 20-40 mg IV (or 2-2.5× home PO dose) — titrate to urine output >1-2 L/day<br>
+            • <strong>Vasodilators:</strong> Consider IV nitroglycerin if SBP >110 mmHg and pulmonary edema<br>
+            • <strong>Oxygen:</strong> Target SpO₂ >92% (caution with hyperoxia)<br>
+            • <strong>Daily assessments:</strong> weights, I/O, renal function, electrolytes<br>
+            • <strong>GDMT:</strong> Continue/discontinue based on hemodynamics — resume/initiate before discharge
+          </div>`;
+        
+        // If acute AND diuretic resistance, show the ADVOR trial acetazolamide recommendation
+        if (diureticResistance === 'moderate' || diureticResistance === 'severe') {
+          container.innerHTML += `
+            <div class="highlight-box">
+              <strong>🔬 ADVOR Trial Evidence — Acetazolamide in Acute HF:</strong><br>
+              • IV acetazolamide 500 mg daily added to loop diuretic improved decongestion<br>
+              • Consider for patients with metabolic alkalosis or inadequate response to loop diuretic alone<br>
+              • Duration: Up to 3 days during acute decompensation episode
+            </div>`;
+        }
+      }
+
+      if (status === 'newly_diagnosed') {
+        container.innerHTML += `
+          <div class="warning-note" style="background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe;">
+            <strong>📋 NEW DIAGNOSIS WORK-UP:</strong><br>
+            • Confirm diagnosis with NT-proBNP/BNP and comprehensive echo<br>
+            • Identify etiology: ischemic vs non-ischemic (consider coronary angiography)<br>
+            • Iron studies, TSH, HbA1c, urine albumin:creatinine ratio<br>
+            • Vaccination: Influenza, pneumococcal, COVID-19 per guidelines<br>
+            • Patient education: sodium/fluid restriction, daily weights, medication adherence<br>
+            • Early follow-up: Cardiology within 7-14 days for GDMT titration
+          </div>`;
+      }
+
+      // Device therapy reminder
+      if (lvef <= 35 && (category === "HFrEF")) {
+        container.innerHTML += `
+          <div class="warning-note">
+            <strong>🔌 DEVICE THERAPY CONSIDERATION (LVEF ≤35%):</strong><br>
+            • <strong>ICD:</strong> Primary prevention if LVEF ≤35% after ≥3 months GDMT + ≥1 year life expectancy<br>
+            • <strong>CRT:</strong> If LBBB + QRS ≥150ms + LVEF ≤35% (Class I); QRS 120-149ms or non-LBBB (Class IIa)<br>
+            • Timing: Reassess LVEF at 3-6 months after GDMT optimization
+          </div>`;
+      }
+    }
+
+    function addTherapy(container, title, drug, core = false) {
+      if (!drug) return;
+      const block = document.createElement('div');
+      block.className = 'therapy-block';
+      block.innerHTML = `
+        <div class="drug-name">
+          <span>${drug.name} ${core ? '<span class="badge">CORE</span>' : ''}</span>
+          <span class="class-tag">${drug.class}</span>
+        </div>
+        <div class="dosing">
+          <div>▶ <strong>Start:</strong> ${drug.start}</div>
+          <div>🎯 <strong>Target:</strong> ${drug.target}</div>
+          <div style="font-size:0.8rem; margin-top:0.3rem; color:#4b5563;">📋 ${drug.note || ''}</div>
+        </div>`;
+      container.appendChild(block);
+    }
+
+    function addIronTherapy(container) {
+      const ironBlock = document.createElement('div');
+      ironBlock.className = 'therapy-block';
+      ironBlock.style.borderLeftColor = '#9333ea';
+      ironBlock.innerHTML = `
+        <div class="drug-name">
+          <span>Ferric Carboxymaltose (IV Iron)</span>
+          <span class="class-tag" style="background:#f3e8ff; color:#6b21a8;">Iron Therapy</span>
+        </div>
+        <div class="dosing">
+          <div>▶ <strong>Indication:</strong> Ferritin <100 ng/mL, or ferritin 100-299 + TSAT <20% (AFFIRM-AHF, IRONMAN)</div>
+          <div>🎯 <strong>Dosing:</strong> 500-1000 mg IV (max 1000 mg/week); repeat based on iron studies</div>
+          <div>🎯 <strong>Target:</strong> Ferritin 100-300 ng/mL, TSAT >20%</div>
+          <div style="font-size:0.8rem; margin-top:0.3rem; color:#4b5563;">📋 Improves functional status, QoL, and reduces HF hospitalizations in HFrEF/HFmrEF. Check iron studies at 4-12 weeks after repletion.</div>
+        </div>`;
+      container.appendChild(ironBlock);
+    }
+
+    function exportProtocol() {
+      const lvef = parseFloat(document.getElementById('lvefInput').value) || 35;
+      const category = getLVEFcategory(lvef);
+      const nyha = document.getElementById('nyhaClass').value;
+      const content = document.getElementById('outputPanel').innerHTML;
+      
+      const printWindow = window.open('', '_blank', 'width=900,height=700');
+      printWindow.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <title>HF Protocol — ${category} (LVEF ${lvef}%) | NYHA ${nyha}</title>
+          <style>
+            body { font-family: 'Segoe UI', Roboto, sans-serif; padding: 2rem; max-width: 850px; margin: auto; color: #1e293b; }
+            .therapy-block { background: #f5f9ff; border-left: 5px solid #2563eb; border-radius: 0.8rem; padding: 1rem; margin: 0.8rem 0; }
+            .dysfunction-card { padding: 1rem; margin: 0.8rem 0; border-left: 6px solid #1e4b8c; border-radius: 0.8rem; }
+            .systolic { border-left-color: #b45309; background: #fff7ed; }
+            .diastolic { border-left-color: #0f766e; background: #f0fdf9; }
+            .warning-note { background: #fff7ed; padding: 0.5rem 1rem; border-radius: 0.8rem; margin: 0.5rem 0; font-size: 0.85rem; }
+            .warning-note-critical { background: #fef2f2; padding: 0.7rem 1rem; border-radius: 0.8rem; margin: 0.5rem 0; font-size: 0.85rem; border: 1px solid #fecaca; }
+            .diuretic-resistance-block { background: #fffbeb; border: 2px solid #f59e0b; border-radius: 0.8rem; padding: 1rem; margin: 0.8rem 0; }
+            .highlight-box { background: #fef3c7; border: 2px solid #f59e0b; border-radius: 0.8rem; padding: 0.8rem; margin: 0.8rem 0; }
+            .badge { background: #eef2ff; color: #1e40af; border-radius: 20px; padding: 0.2rem 0.8rem; font-size: 0.7rem; font-weight: 700; }
+            .class-tag { background: #dbeafe; padding: 0.2rem 0.8rem; border-radius: 16px; font-size: 0.7rem; font-weight: 700; color: #1e3a8a; }
+            .drug-name { font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+            .dosing { margin-top: 0.5rem; font-size: 0.9rem; }
+            .section-divider { font-weight: 700; color: #1e3b5a; margin: 1rem 0 0.5rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.3rem; }
+            .step-list { list-style: none; padding: 0; }
+            .step-list li { padding: 0.3rem 0; padding-left: 1.5rem; position: relative; }
+            @media print { body { padding: 1rem; } }
+          </style>
+        </head>
+        <body>
+          <h2 style="color:#0f2b4b;">⚡ Heart Failure Protocol</h2>
+          <p style="color:#4b5563;"><strong>${category}</strong> | LVEF ${lvef}% | NYHA Class ${nyha}</p>
+          <hr>
+          ${content}
+          <hr>
+          <p style="font-size:0.75rem; color:#6b7280;">⚕️ Educational decision-support. Generated ${new Date().toLocaleDateString()}. Always integrate clinical judgment.</p>
+        </body>
+        </html>
+      `);
+      printWindow.document.close();
+      setTimeout(() => printWindow.print(), 300);
+    }
+
+    // Event listeners
+    document.getElementById('generateBtn').addEventListener('click', generateProtocol);
+    document.getElementById('printBtn').addEventListener('click', exportProtocol);
+    window.addEventListener('DOMContentLoaded', () => setTimeout(generateProtocol, 80));
+  })();
+</script>
+</body>
+</html>
